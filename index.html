@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="e-Boks">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>e-Boks</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;font-family:-apple-system,Inter,system-ui,sans-serif;color:#111;overscroll-behavior:none}
+.app{position:relative;max-width:430px;margin:0 auto;height:100dvh;background:#f2f2f7;display:flex;flex-direction:column;overflow:hidden}
+.scr{display:none;flex-direction:column;flex:1;overflow:hidden;padding:0 16.5px 96px}
+.scr.on{display:flex}
+.topbar{height:60px;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto}
+.seg{display:flex;background:#fff;border-radius:24px;overflow:hidden;border:1px solid #e2e2e8}
+.seg button{width:48px;height:42px;border:0;background:none;color:#c8102e;display:grid;place-items:center;cursor:pointer}
+.seg button:first-child{border-right:1px solid #e2e2e8}
+.seg svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.logaf{background:#f8e3e7;color:#c8102e;border:0;border-radius:22px;padding:10px 20px;font:inherit;font-size:16px;font-weight:500;cursor:pointer}
+h1{font-size:30px;font-weight:700;letter-spacing:-.6px;margin:2px 0 14px;color:#111}
+.carousel{overflow:hidden;width:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.track{display:flex;transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+.slide{flex:0 0 100%}
+.card{border-radius:20px;padding:15px;position:relative;overflow:hidden;color:#fff;width:100%;aspect-ratio:357/214;display:flex;flex-direction:column;touch-action:manipulation}
+.card.red{background:linear-gradient(135deg,#d63a60 0%,#b3233f 45%,#74162a 100%)}
+.card.teal{background:linear-gradient(135deg,#3b6169 0%,#2f4f57 45%,#223d44 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:9px 9px}
+.shine{position:absolute;top:-20%;bottom:-20%;width:7%;left:-12%;pointer-events:none;
+background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 100%);
+transform:skewX(-14deg);animation:shine 3s linear infinite}
+@keyframes shine{0%{left:-12%}15%{left:110%}100%{left:110%}}
+.crow{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:8px}
+.emark{width:27px;height:27px;border-radius:7px;background:#fff;color:#c8102e;font-size:20px;font-weight:700;display:grid;place-items:center;line-height:1}
+.card.teal .emark{color:#2f4f57}
+.ltxt{font-size:18px;font-weight:700}
+.idtag{font-size:14px;font-weight:500}
+.cbody{display:flex;gap:13px;align-items:center;margin-top:auto;position:relative;z-index:2}
+.photo{width:62px;height:78px;border-radius:6px;background:#fff;overflow:hidden;flex:0 0 auto}
+.photo img{width:100%;height:100%;object-fit:cover;display:none}
+.info{min-width:0}
+.lab{font-size:9.5px;color:rgba(255,255,255,.82);margin-top:4px}
+.val{font-size:16px;font-weight:700;line-height:1.25;word-break:break-word}
+.bigbadge{font-size:52px;font-weight:700;letter-spacing:-2px;line-height:1;margin-left:auto;padding-right:10px;display:none}
+.card.teal .bigbadge{display:block}
+.card.teal .info{display:none}
+.dots{display:flex;gap:7px;justify-content:center;margin:13px 0}
+.dots span{width:7px;height:7px;border-radius:50%;background:#c7c7cc;cursor:pointer}
+.dots span.on{background:#8e8e93}
+.list{background:#fff;border-radius:15px;overflow:hidden}
+.row{display:flex;align-items:center;gap:13px;width:100%;background:none;border:0;font:inherit;font-size:16px;color:#111;padding:16px 15px;text-align:left;cursor:pointer;border-bottom:1px solid #ececf0}
+.row:last-child{border-bottom:0}
+.ic{width:23px;height:23px;flex:0 0 auto;display:grid;place-items:center}
+.ic svg{width:22px;height:22px;fill:none;stroke:#c8102e;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ch{margin-left:auto;color:#c7c7cc;font-size:20px;line-height:1}
+.slet{display:block;margin:28px auto 0;background:#e5e5ea;color:#111;border:0;border-radius:24px;padding:14px 32px;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.ver{text-align:center;font-size:13.5px;color:#8e8e93;margin-top:20px}
+.back{position:absolute;left:16px;top:12px;background:none;border:0;font-size:27px;color:#111;cursor:pointer;padding:0 6px}
+.edit{position:absolute;right:16px;top:19px;background:none;border:0;font:inherit;font-size:16px;font-weight:500;color:#c8102e;cursor:pointer}
+.frow{display:flex;align-items:center;gap:13px;padding:14px 15px;border-bottom:1px solid #ececf0}
+.frow:last-child{border-bottom:0}
+.av{width:42px;height:42px;border-radius:50%;background:#e5e5ea;overflow:hidden;flex:0 0 auto}
+.av img{width:100%;height:100%;object-fit:cover;display:none}
+.finfo{flex:1;min-width:0}
+.fl{font-size:11.5px;color:#8e8e93}
+.fv{font-size:15.5px;color:#111}
+.pbtn{background:#f2f2f7;border:0;border-radius:15px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:500;color:#c8102e;cursor:pointer}
+.inp{width:100%;background:#f2f2f7;border:1px solid #dcdce2;border-radius:8px;padding:9px 10px;font:inherit;font-size:15.5px;color:#111;margin-top:3px}
+.inp:focus{outline:none;border-color:#c8102e}
+.sw{width:46px;height:27px;border-radius:27px;background:#d1d1d6;position:relative;flex:0 0 auto;cursor:pointer}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#34c759}
+.sw.on:after{left:21px}
+.hint{font-size:12.5px;color:#8e8e93;line-height:1.5;margin:13px 2px 0}
+.tabs{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:240px;height:60px;background:rgba(118,118,128,.12);border-radius:30px;display:flex;padding:3px;z-index:4}
+.tab{flex:1;border:0;background:none;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#8e8e93;font:inherit;font-size:10px;cursor:pointer}
+.tab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{background:#fff;color:#c8102e;box-shadow:0 1px 5px rgba(0,0,0,.14)}
+.fs{position:absolute;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:6;overflow:hidden}
+.fs.on{display:flex}
+.fs-card{position:relative;border-radius:20px;overflow:hidden;color:#fff;display:flex;flex-direction:column;padding:15px;width:357px;height:214px;background:linear-gradient(135deg,#d63a60 0%,#b3233f 45%,#74162a 100%);transform:rotate(90deg) scale(var(--k,1.8))}
+.fs-x{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;z-index:3}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;z-index:7}
+.sheet.on{display:flex}
+.sheet-in{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:18px;text-align:center}
+.sheet-h{font-size:15px;font-weight:600;margin-bottom:12px}
+.qrbox{display:flex;justify-content:center}
+.qrbox img,.qrbox canvas{width:150px!important;height:150px!important}
+.sheet-p{font-size:12px;color:#8e8e93;margin:10px 0 12px}
+.lukknap{width:100%;border:0;border-radius:12px;background:#f2f2f7;font:inherit;font-size:14px;font-weight:500;padding:11px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <div class="scr on" id="s-hjem">
+    <div class="topbar">
+      <div class="seg">
+        <button aria-label="Tilføj"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg></button>
+        <button aria-label="Scan"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.4"/><path d="M14 14h2.6v2.6H14zM19.4 14v2.6M16.6 20.5h3.4"/></svg></button>
+      </div>
+    </div>
+    <h1>Hjem</h1>
+    <div class="carousel" id="carousel">
+      <div class="track" id="track">
+        <div class="slide">
+          <div class="card red">
+            <div class="grid"></div><div class="shine"></div>
+            <div class="crow"><div class="logo"><span class="emark">e</span><span class="ltxt">Boks</span></div><div class="idtag">e-Boks ID</div></div>
+            <div class="cbody">
+              <div class="photo"><img id="photoImg" alt=""></div>
+              <div class="info">
+                <div class="lab">Navn</div><div class="val" id="vNavn"></div>
+                <div class="lab">Fødselsdag</div><div class="val" id="vDato"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="card teal">
+            <div class="grid"></div><div class="shine"></div>
+            <div class="crow"><div class="logo"><span class="emark">e</span><span class="ltxt">Boks</span></div><div class="idtag">Aldersbevis</div></div>
+            <div class="cbody">
+              <div class="photo"><img id="photoImg2" alt=""></div>
+              <div class="bigbadge" id="badge">18+</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dots"><span class="on" id="d0"></span><span id="d1"></span></div>
+    <div class="list">
+      <button class="row" id="landBtn"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="11" height="9" rx="2"/><path d="M17.5 8.5v5a2.5 2.5 0 01-2.5 2.5H8.5"/><path d="M15.5 13.5l2.2 2.2-2.2 2.2"/></svg></span>Vandret visning<span class="ch">›</span></button>
+      <button class="row" id="shareBtn"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.4"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.4"/><path d="M14 14h2.6v2.6H14zM19.4 14v2.6M16.6 20.5h3.4"/></svg></span>Del dine oplysninger<span class="ch">›</span></button>
+    </div>
+  </div>
+
+  <div class="scr" id="s-indstillinger">
+    <div class="topbar"><button class="logaf">Log af</button></div>
+    <h1>Indstillinger</h1>
+    <div class="list">
+      <button class="row" data-go="oplysninger"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c1.1-3.4 3.7-5.2 6.5-5.2s5.4 1.8 6.5 5.2"/></svg></span>Personlige oplysninger<span class="ch">›</span></button>
+      <button class="row" data-go="sikkerhed"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8.5 10V7.5a3.5 3.5 0 017 0V10"/></svg></span>Sikkerhed<span class="ch">›</span></button>
+      <button class="row" data-go="sprog"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></span>Sprog<span class="ch">›</span></button>
+      <button class="row" data-go="om"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg></span>Om<span class="ch">›</span></button>
+      <button class="row" data-go="hjaelp"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.4 9.4a2.7 2.7 0 015.2.9c0 1.8-2.6 2-2.6 3.6M12 17.2v.2"/></svg></span>Hjælp<span class="ch">›</span></button>
+    </div>
+    <button class="slet">Slet e-Wallet</button>
+    <div class="ver">1.10.22 (127)</div>
+  </div>
+
+  <div class="scr" id="s-oplysninger">
+    <div class="topbar"><button class="back" data-go="indstillinger">‹</button><button class="edit" id="editBtn">Rediger</button></div>
+    <h1>Oplysninger</h1>
+    <div class="list">
+      <div class="frow"><div class="av"><img id="avImg" alt=""></div><div class="finfo"><div class="fl">Foto</div><div class="fv" id="pNavn"></div></div><button class="pbtn" id="photoBtn">Skift</button></div>
+      <div id="fields"></div>
+    </div>
+    <p class="hint" id="opHint">Tryk på Rediger for at ændre oplysningerne.</p>
+  </div>
+
+  <div class="scr" id="s-sikkerhed">
+    <div class="topbar"><button class="back" data-go="indstillinger">‹</button></div>
+    <h1>Sikkerhed</h1>
+    <div class="list">
+      <div class="frow"><div class="finfo"><div class="fv">Biometrisk lås</div></div><span class="sw on"></span></div>
+      <div class="frow"><div class="finfo"><div class="fv">Kode på appen</div></div><span class="sw"></span></div>
+      <div class="frow"><div class="finfo"><div class="fv">Skjul indhold i appskifter</div></div><span class="sw on"></span></div>
+    </div>
+    <p class="hint">Låsen beskytter dine beviser, hvis telefonen kommer på afveje.</p>
+  </div>
+
+  <div class="scr" id="s-sprog">
+    <div class="topbar"><button class="back" data-go="indstillinger">‹</button></div>
+    <h1>Sprog</h1>
+    <div class="list">
+      <button class="row"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/></svg></span>Dansk<span class="ch">✓</span></button>
+      <button class="row"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/></svg></span>English<span class="ch"></span></button>
+    </div>
+  </div>
+
+  <div class="scr" id="s-om">
+    <div class="topbar"><button class="back" data-go="indstillinger">‹</button></div>
+    <h1>Om</h1>
+    <div class="list">
+      <div class="frow"><div class="finfo"><div class="fl">Version</div><div class="fv">1.10.22 (127)</div></div></div>
+      <div class="frow"><div class="finfo"><div class="fl">Udvikler</div><div class="fv">e-Boks A/S</div></div></div>
+    </div>
+    <p class="hint">Demo. Ikke en officiel app.</p>
+  </div>
+
+  <div class="scr" id="s-hjaelp">
+    <div class="topbar"><button class="back" data-go="indstillinger">‹</button></div>
+    <h1>Hjælp</h1>
+    <div class="list">
+      <button class="row"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg></span>Sådan viser du dit bevis<span class="ch">›</span></button>
+      <button class="row"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg></span>Hvad deler du, når du viser det?<span class="ch">›</span></button>
+      <button class="row"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.2"/></svg></span>Kontakt support<span class="ch">›</span></button>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab on" data-go="hjem"><svg viewBox="0 0 24 24"><path d="M6.5 3.5h7l4.5 4.5v12.5h-11.5z"/><path d="M13.5 3.5V8H18"/></svg><span>Hjem</span></button>
+    <button class="tab" data-go="indstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.4a7.6 7.6 0 000-2.8l1.9-1.4-1.9-3.3-2.2.9a7.6 7.6 0 00-2.4-1.4L14.4 3h-3.8l-.4 2.4a7.6 7.6 0 00-2.4 1.4l-2.2-.9-1.9 3.3 1.9 1.4a7.6 7.6 0 000 2.8l-1.9 1.4 1.9 3.3 2.2-.9c.7.6 1.5 1.1 2.4 1.4l.4 2.4h3.8l.4-2.4c.9-.3 1.7-.8 2.4-1.4l2.2.9 1.9-3.3z"/></svg><span>Indstillinger</span></button>
+  </nav>
+
+  <div class="fs" id="fs">
+    <div class="fs-card" id="fsCard">
+      <div class="grid"></div><div class="shine"></div>
+      <div class="crow"><div class="logo"><span class="emark">e</span><span class="ltxt">Boks</span></div><div class="idtag">e-Boks ID</div></div>
+      <div class="cbody">
+        <div class="photo"><img id="fsImg" alt=""></div>
+        <div class="info">
+          <div class="lab">Navn</div><div class="val" id="fsNavn"></div>
+          <div class="lab">Fødselsdag</div><div class="val" id="fsDato"></div>
+        </div>
+      </div>
+    </div>
+    <span class="fs-x" id="fsX">✕</span>
+  </div>
+
+  <div class="sheet" id="sheet">
+    <div class="sheet-in">
+      <div class="sheet-h">Del dine oplysninger</div>
+      <div class="qrbox" id="qrbox"></div>
+      <div class="sheet-p" id="sheetP"></div>
+      <button class="lukknap" id="sheetLuk">Luk</button>
+    </div>
+  </div>
+
+  <input type="file" id="file" accept="image/*" style="display:none">
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const M=['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Aug','Sep','Okt','Nov','Dec'];
+const FIELDS=[{k:'navn',l:'Navn',t:'text'},{k:'dato',l:'Fødselsdag',t:'date'},{k:'adr',l:'Adresse',t:'text'},{k:'by',l:'Postnummer og by',t:'text'},{k:'tlf',l:'Telefon',t:'text'},{k:'mail',l:'E-mail',t:'text'}];
+const DEF={navn:'Ida Elisabeth Lykke Jensen',dato:'2008-09-19',adr:'Nørrebrogade 42, 2.',by:'2200 København N',tlf:'+45 24 61 88 03',mail:'ida.jensen@mail.dk',photo:null};
+let S=Object.assign({},DEF,JSON.parse(localStorage.getItem('eboks8')||'{}'));
+let editing=false,idx=0;
+function fmt(d){const x=new Date(d);return x.getDate()+' '+M[x.getMonth()]+', '+x.getFullYear();}
+function age(d){const t=new Date(),b=new Date(d);let a=t.getFullYear()-b.getFullYear();const m=t.getMonth()-b.getMonth();if(m<0||(m===0&&t.getDate()<b.getDate()))a--;return a;}
+function save(){localStorage.setItem('eboks8',JSON.stringify(S));}
+function drawFields(){
+  const box=$('fields');box.innerHTML='';
+  FIELDS.forEach(f=>{
+    const d=document.createElement('div');d.className='frow';
+    const info=document.createElement('div');info.className='finfo';
+    const lab=document.createElement('div');lab.className='fl';lab.textContent=f.l;info.appendChild(lab);
+    if(editing){
+      const inp=document.createElement('input');inp.className='inp';inp.type=f.t;inp.value=S[f.k]||'';
+      inp.oninput=()=>{S[f.k]=inp.value;sync();};
+      info.appendChild(inp);
+    }else{
+      const v=document.createElement('div');v.className='fv';
+      v.textContent=f.k==='dato'&&S.dato?fmt(S.dato):(S[f.k]||'—');
+      info.appendChild(v);
+    }
+    d.appendChild(info);box.appendChild(d);
+  });
+}
+function sync(){
+  const a=S.dato?age(S.dato):0,b=a>=25?'25+':a>=21?'21+':'18+';
+  $('vNavn').textContent=S.navn||' ';
+  $('vDato').textContent=S.dato?fmt(S.dato):'';
+  $('fsNavn').textContent=S.navn||' ';
+  $('fsDato').textContent=S.dato?fmt(S.dato):'';
+  $('pNavn').textContent=S.navn||' ';
+  $('badge').textContent=b;
+  $('sheetP').textContent=(S.navn||'')+(S.dato?' · '+fmt(S.dato):'');
+  if(S.photo){['photoImg','photoImg2','fsImg','avImg'].forEach(i=>{$(i).src=S.photo;$(i).style.display='block';});}
+  save();
+}
+function setIdx(i){
+  idx=Math.max(0,Math.min(1,i));
+  $('track').style.transform='translateX('+(-idx*100)+'%)';
+  $('d0').classList.toggle('on',idx===0);
+  $('d1').classList.toggle('on',idx===1);
+}
+$('d0').onclick=()=>setIdx(0);
+$('d1').onclick=()=>setIdx(1);
+let sx=0,sy=0,drag=false;
+const car=$('carousel');
+car.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;drag=true;},{passive:true});
+car.addEventListener('touchend',e=>{
+  if(!drag)return;drag=false;
+  const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+  if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))setIdx(idx+(dx<0?1:-1));
+},{passive:true});
+let mx=0,md=false;
+car.addEventListener('mousedown',e=>{mx=e.clientX;md=true;});
+car.addEventListener('mouseup',e=>{if(!md)return;md=false;const dx=e.clientX-mx;if(Math.abs(dx)>40)setIdx(idx+(dx<0?1:-1));});
+$('editBtn').onclick=()=>{editing=!editing;$('editBtn').textContent=editing?'Gem':'Rediger';
+  $('opHint').textContent=editing?'Ret felterne og tryk Gem.':'Tryk på Rediger for at ændre oplysningerne.';
+  drawFields();sync();};
+$('photoBtn').onclick=()=>$('file').click();
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+const s=Math.min(1,620/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.photo=c.toDataURL('image/jpeg',.88);sync();};
+img.src=r.result;};r.readAsDataURL(f);};
+function go(n){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  $('s-'+n).classList.add('on');
+  const tab=['hjem'].includes(n)?'hjem':'indstillinger';
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.go===tab));
+  if(n!=='oplysninger'&&editing){editing=false;$('editBtn').textContent='Rediger';drawFields();}
+}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>s.classList.toggle('on'));
+function fitLand(){
+  const a=$('app');
+  const k=Math.min(a.clientWidth/214,a.clientHeight/357);
+  $('fsCard').style.setProperty('--k',k);
+}
+$('landBtn').onclick=()=>{fitLand();$('fs').classList.add('on');};
+$('fsX').onclick=e=>{e.stopPropagation();$('fs').classList.remove('on');};
+window.addEventListener('resize',fitLand);
+let qr=false;
+$('shareBtn').onclick=()=>{if(!qr){new QRCode($('qrbox'),{text:'https://e-boks.dk',width:150,height:150});qr=true;}$('sheet').classList.add('on');};
+$('sheetLuk').onclick=()=>$('sheet').classList.remove('on');
+drawFields();sync();setIdx(0);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
