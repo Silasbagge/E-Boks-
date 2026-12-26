@@ -27,11 +27,11 @@ h1{font-size:30px;font-weight:700;letter-spacing:-.6px;margin:2px 0 14px;color:#
 .track{display:flex;transition:transform .3s cubic-bezier(.3,.7,.3,1)}
 .slide{flex:0 0 100%}
 .card{border-radius:20px;padding:15px;position:relative;overflow:hidden;color:#fff;width:100%;aspect-ratio:357/214;display:flex;flex-direction:column;touch-action:manipulation}
-.card.red{background:linear-gradient(135deg,#d63a60 0%,#b3233f 45%,#74162a 100%)}
-.card.teal{background:linear-gradient(135deg,#3b6169 0%,#2f4f57 45%,#223d44 100%)}
-.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:6px 6px}
+.card.red{background:radial-gradient(125% 95% at 6% 4%,#d95f78 0%,#c73f5c 22%,#b02a47 45%,#9a213e 68%,#7e1629 100%)}
+.card.teal{background:radial-gradient(125% 95% at 6% 4%,#4a767f 0%,#3c626b 30%,#2f4f57 62%,#1e373e 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:9px 9px}
 .shine{position:absolute;top:-20%;bottom:-20%;width:7%;left:-12%;pointer-events:none;
-background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.6) 50%,rgba(255,255,255,0) 100%);
+background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.45) 50%,rgba(255,255,255,0) 100%);
 transform:skewX(-14deg);animation:shine 3s linear infinite}
 @keyframes shine{0%{left:-12%}15%{left:110%}100%{left:110%}}
 .crow{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
@@ -40,11 +40,11 @@ transform:skewX(-14deg);animation:shine 3s linear infinite}
 .card.teal .emark{color:#2f4f57}
 .ltxt{font-size:18px;font-weight:700}
 .idtag{font-size:14px;font-weight:500}
-.cbody{display:flex;gap:13px;align-items:center;margin-top:auto;position:relative;z-index:2}
+.cbody{display:flex;gap:13px;align-items:center;margin:auto 0;position:relative;z-index:2}
 .photo{width:62px;height:78px;border-radius:6px;background:#fff;overflow:hidden;flex:0 0 auto}
 .photo img{width:100%;height:100%;object-fit:cover;display:none}
 .info{min-width:0}
-.lab{font-size:9.5px;color:rgba(255,255,255,.82);margin-top:4px}
+.lab{font-size:9.5px;color:rgba(255,255,255,.62);margin-top:4px}
 .val{font-size:16px;font-weight:700;line-height:1.25;word-break:break-word}
 .bigbadge{font-size:52px;font-weight:700;letter-spacing:-2px;line-height:1;margin-left:auto;padding-right:10px;display:none}
 .card.teal .bigbadge{display:block}
@@ -83,7 +83,7 @@ transform:skewX(-14deg);animation:shine 3s linear infinite}
 .tab.on{background:#fff;color:#c8102e;box-shadow:0 1px 5px rgba(0,0,0,.14)}
 .fs{position:absolute;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:6;overflow:hidden}
 .fs.on{display:flex}
-.fs-card{position:relative;border-radius:20px;overflow:hidden;color:#fff;display:flex;flex-direction:column;padding:15px;width:357px;height:214px;background:linear-gradient(135deg,#d63a60 0%,#b3233f 45%,#74162a 100%);transform:rotate(90deg) scale(var(--k,1.8))}
+.fs-card{position:relative;border-radius:20px;overflow:hidden;color:#fff;display:flex;flex-direction:column;padding:15px;width:357px;height:214px;background:radial-gradient(125% 95% at 6% 4%,#d95f78 0%,#c73f5c 22%,#b02a47 45%,#9a213e 68%,#7e1629 100%);transform:rotate(90deg) scale(var(--k,1.8))}
 .fs-x{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:16px;display:grid;place-items:center;cursor:pointer;z-index:3}
 .sheet{position:absolute;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;z-index:7}
 .sheet.on{display:flex}
